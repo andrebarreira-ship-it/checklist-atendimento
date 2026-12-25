@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checklist de Atendimento</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Checklist de atendimento veicular para prestador de guincho e socorro. Registra fotos, estado do veículo, rubrica na tela, documento e assinatura eletrônica, e gera PDF. O visual muda a cada novo atendimento.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Merriweather:wght@400;700&family=Nunito:wght@400;800&family=Roboto+Mono:wght@400;700&family=Barlow+Condensed:wght@500;700&family=Source+Sans+3:wght@400;700&display=swap">
+<style>
+:root{--ac:#0b5fff;--on:#fff;--bg:#f3f5f9;--card:#fff;--tx:#141821;--mut:#5b6472;--line:#d8dde6;--tint:#eaf0ff;--r:12px;--font:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 var(--font)}
+main{max-width:640px;margin:0 auto;padding:0 14px 60px}
+h1,h2,h3,p{margin:0}
+h1{font-size:1.35rem}h2{font-size:1.05rem}
+label{display:block;font-size:.8rem;color:var(--mut);margin-top:10px}
+input,select,textarea{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r)/2);padding:11px}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+input[type=color]{height:46px;padding:4px}
+textarea{min-height:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 16px;border:2px solid var(--ac);background:var(--ac);color:var(--on);border-radius:var(--r);font:700 .95rem var(--font);cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--tx)}
+.btn.wide{width:100%;margin-top:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1;min-width:130px}
+.mut{color:var(--mut);font-size:.85rem}
+.err{color:#c62828;font-weight:700;margin-top:8px}
+.ok{color:#1b7f3b;font-weight:700}
+
+/* cabeçalhos */
+header{margin:0 -14px 14px;padding:20px 18px;display:flex;gap:14px;align-items:center}
+header img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:var(--r);padding:4px}
+header .t{flex:1;min-width:0;overflow-wrap:anywhere}
+header small{display:block;opacity:.85}
+.h0 header{background:var(--ac);color:var(--on)}
+.h1 header{flex-direction:column;text-align:center;border-bottom:4px double var(--ac)}
+.h2 header{background:linear-gradient(105deg,var(--ac) 62%,var(--tx) 62%);color:var(--on);padding:30px 18px}
+.h2 header .t{text-shadow:0 1px 3px #0008}
+.h3 header{border-left:12px solid var(--ac);background:var(--card);margin-top:12px}
+.h4 header{margin:12px 0 16px;background:var(--card);border:2px dashed var(--ac);border-radius:var(--r)}
+.h5 header{flex-direction:row-reverse;text-align:right;background:var(--tint);border-bottom:2px solid var(--ac)}
+.h6 header{margin:14px 0 16px;background:var(--ac);color:var(--on);border-radius:calc(var(--r)*2);box-shadow:0 10px 24px #0003}
+.h7 header{background:var(--ac);color:var(--on);clip-path:polygon(0 0,100% 0,100% 72%,0 100%);padding-bottom:42px}
+
+/* seções */
+section{margin-bottom:14px;padding:16px;border-radius:var(--r)}
+section>h2{margin-bottom:8px}
+.s0 section{background:var(--card);box-shadow:0 2px 10px #0002}
+.s1 section{border:2px solid var(--line);background:var(--card)}
+.s2 section{border-radius:0;padding:16px 0;border-top:2px solid var(--ac)}
+.s3 main{counter-reset:s}
+.s3 section{counter-increment:s;background:var(--card);border-left:3px solid var(--ac);border-radius:0 var(--r) var(--r) 0}
+.s3 section>h2::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;margin-right:8px;border-radius:50%;background:var(--ac);color:var(--on);font-size:.85rem}
+.s4 section{background:var(--tint)}
+.s5 section{background:var(--card);border-top:8px solid var(--ac)}
+.s6 section{background:var(--card);padding-top:0;overflow:hidden;border:1px solid var(--line)}
+.s6 section>h2{background:var(--ac);color:var(--on);margin:0 -16px 12px;padding:9px 16px}
+
+/* dados pré-preenchidos */
+dl{margin:0;display:grid;gap:8px}dt{font-size:.75rem;color:var(--mut)}dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.d0 dl{grid-template-columns:1fr 1fr}
+.d1 dl{gap:0}.d1 dl>div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}.d1 dd{text-align:right}
+.d2 dl{display:flex;flex-wrap:wrap}.d2 dl>div{border:1px solid var(--ac);border-radius:999px;padding:5px 14px}
+.d3 dd{font-size:1.15rem}.d3 dl>div{border-left:4px solid var(--ac);padding-left:10px}
+.d4 dl{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.d4 dl>div{background:var(--bg);border-radius:calc(var(--r)/2);padding:9px}
+
+/* itens do checklist */
+.item{padding:9px 0;border-bottom:1px solid var(--line)}
+.opts{display:flex;gap:6px;margin-top:6px}
+.opts button{flex:1;min-height:40px;font:700 .85rem var(--font);border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;border-radius:calc(var(--r)/2)}
+.opts button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.opts button[data-v=Avaria][aria-pressed=true]{background:#c62828;border-color:#c62828;color:#fff}
+.i1 .opts button{border-radius:999px}
+.i2 .item{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.i2 .item>span{flex:1;min-width:120px}.i2 .opts{margin:0;gap:0;flex:1;min-width:190px}.i2 .opts button{border-radius:0}
+
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:calc(var(--r)/2);display:block}
+.thumbs figcaption{font-size:.7rem;color:var(--mut)}
+.thumbs button{position:absolute;top:4px;right:4px;border:0;border-radius:50%;width:30px;height:30px;background:#000b;color:#fff;cursor:pointer}
+canvas{width:100%;height:190px;background:#fff;border:2px dashed var(--ac);border-radius:var(--r);touch-action:none;display:block;margin-top:6px}
+.consent{display:flex;gap:10px;align-items:flex-start;color:var(--tx);font-size:.9rem;margin-top:12px}
+.selo{margin-top:12px;border:3px double #1b7f3b;border-radius:var(--r);padding:12px;background:#fff;color:#14391f;font-size:.85rem;overflow-wrap:anywhere}
+.list{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;max-width:92vw;z-index:9}
+</style>
+</head>
+<body>
+<main id="app"><p style="padding:30px 0">Carregando…</p></main>
+<div id="toast" role="status" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+'use strict';
+const ITENS=['Lataria e pintura','Para-choques','Faróis e lanternas','Vidros e retrovisores','Pneus e rodas','Estepe e ferramentas','Chave do veículo','Documento do veículo','Objetos no interior','Peças soltas ou removidas (cardã etc.)'];
+const CATS=['Frente','Traseira','Lateral esquerda','Lateral direita','Painel / km','Avarias e peças'];
+const CAMPOS=[['protocolo','Protocolo'],['solicitante','Solicitante'],['modelo','Modelo do veículo'],['placa','Placa'],['servico','Serviço'],['origem','Origem'],['destino','Destino'],['prestador','Prestador'],['data','Data']];
+const FONTES=['Inter,system-ui,sans-serif','Merriweather,Georgia,serif','Nunito,system-ui,sans-serif','"Roboto Mono",monospace','"Barlow Condensed","Arial Narrow",sans-serif','"Source Sans 3",system-ui,sans-serif'];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const app=$('#app');
+let db=null,assets=null,downloads=null,cur=null,soLeitura=false,saveTimer=null,saveChain=Promise.resolve();
+const imgs=new Map(); // id da foto -> dataURL (cache)
+
+/* ---------- layouts: 8 cabeçalhos x 7 seções x 5 dados x 3 itens x 6 fontes = 840 combinações sem repetir ---------- */
+function modelo(n){return{h:n%8,s:n%7,d:n%5,i:n%3,f:n%6,r:[2,8,14,22][(n+(n>>2))%4],hue:Math.round((n*137.508+215)%360),dark:n%11===10}}
+function lum(hex){const c=[1,3,5].map(i=>parseInt(hex.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function hsl(h,s,l){const a=s*Math.min(l,1-l),f=n=>{const k=(n+h/30)%12;return Math.round(255*(l-a*Math.max(-1,Math.min(k-3,9-k,1)))).toString(16).padStart(2,'0')};return'#'+f(0)+f(8)+f(4)}
+function tema(n,cor){
+  const m=modelo(n),ac=cor||hsl(m.hue,.68,m.dark?.62:.36),on=lum(ac)>.34?'#111111':'#ffffff';
+  const v=m.dark?{bg:'#11141a',card:'#1c212b',tx:'#eef1f6',mut:'#a3adbd',line:'#343c4b',tint:'#242b38'}
+    :{bg:hsl(m.hue,.25,.96),card:'#ffffff',tx:'#161a22',mut:'#576072',line:'#d8dde6',tint:hsl(m.hue,.45,.92)};
+  const st=document.documentElement.style;
+  Object.entries({...v,ac,on}).forEach(([k,x])=>st.setProperty('--'+k,x));
+  st.setProperty('--r',m.r+'px');st.setProperty('--font',FONTES[m.f]);
+  document.body.className=`h${m.h} s${m.s} d${m.d} i${m.i}`;
+}
+
+/* ---------- armazenamento ---------- */
+const idb=new Promise(res=>{try{const q=indexedDB.open('checklist',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}});
+const mem=new Map();
+async function local(op,key,val){const d=await idb;if(!d){if(op==='put')mem.set(key,val);return op==='keys'?[...mem.keys()]:mem.get(key)}
+  return new Promise((res,rej)=>{const t=d.transaction('kv',op==='put'?'readwrite':'readonly'),s=t.objectStore('kv');const q=op==='put'?s.put(val,key):op==='keys'?s.getAllKeys():s.get(key);t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)})}
+async function ler(col,id){if(db){const s=await db.doc(col+'/'+id).get();return s.exists?structuredClone(s.data()):null}return await local('get',col+'/'+id)||null}
+async function gravar(col,id,v){if(db)await db.doc(col+'/'+id).set(v);else await local('put',col+'/'+id,v)}
+async function listar(col){if(db){const s=await db.collection(col).get();return s.docs.map(d=>d.data())}
+  const ks=(await local('keys')).filter(k=>k.startsWith(col+'/'));return Promise.all(ks.map(k=>local('get',k)))}
+async function guardarImg(dataUrl){
+  let id='l'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  if(assets){const bin=atob(dataUrl.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    id=(await assets.upload(new Blob([u],{type:'image/jpeg'}))).id}
+  else await local('put','img/'+id,dataUrl);
+  imgs.set(id,dataUrl);return id}
+async function abrirImg(id){
+  if(imgs.has(id))return imgs.get(id);
+  let d=await local('get','img/'+id);
+  if(!d){try{const b=await(await fetch('/_blob/'+id)).blob();d=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(b)});if(!d.startsWith('data:image'))d=null}catch(e){d=null}}
+  if(d)imgs.set(id,d);return d}
+
+/* ---------- utilidades ---------- */
+function aviso(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,4000)}
+const agora=()=>new Date().toLocaleString('pt-BR');
+const slug=p=>String(p).toUpperCase().replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'');
+function salvar(){clearTimeout(saveTimer);saveTimer=setTimeout(salvarJa,700)}
+function salvarJa(){clearTimeout(saveTimer);const snap=structuredClone(cur);saveChain=saveChain.then(()=>gravar('atendimentos',slug(snap.protocolo),snap)).catch(()=>aviso('Não consegui salvar. Verifique a conexão.'));return saveChain}
+function reduzir(file,max=1280,q=.72){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',q))};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};i.src=u})}
+async function sha(t){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}
+const b64={enc:o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),
+  dec:s=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))};
+function cnpjOk(v){const n=v.replace(/\D/g,'');if(n.length!==14||/^(\d)\1+$/.test(n))return false;const dv=l=>{let s=0,p=l-7;for(let i=0;i<l;i++){s+=n[i]*p--;if(p<2)p=9}const r=s%11;return r<2?0:11-r};return dv(12)==n[12]&&dv(13)==n[13]}
+const corOk=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'';
+function novoRegistro(d,n){return{...d,n,itens:{},fotos:[],km:'',combustivel:'',obs:'',nome:'',doc:'',cnh:null,rubrica:'',aceite:false,assinatura:null,status:'aberto'}}
+
+/* ---------- painel (quem envia) ---------- */
+async function painel(){
+  cur=null;tema(0);document.body.className='h0 s0 d0 i0';
+  const lista=(await listar('atendimentos')).sort((a,b)=>(b.criado||0)-(a.criado||0));
+  const emp=await listar('empresas'),cfg=await ler('config','geral')||{};
+  app.innerHTML=`<header><div class="t"><h1>Painel de checklists</h1><small>${db?'Salvando na nuvem da sua conta':'Modo local: salvando só neste aparelho'}</small></div></header>
+  <section><h2>Novo atendimento</h2>
+    <label>Cole aqui o texto do atendimento (opcional)<textarea id="colar" placeholder="Protocolo: ...&#10;Solicitante: ...&#10;Modelo: ...&#10;Placa: ..."></textarea></label>
+    <form id="f">
+    ${CAMPOS.map(([k,l])=>`<label>${l}<input name="${k}" ${k==='protocolo'?'required':''}></label>`).join('')}
+    <h3 style="margin-top:18px">Identidade da empresa no checklist</h3>
+    <label>Nome da empresa<input name="empresa" list="emps" value="SocorreAê" required></label><datalist id="emps">${emp.map(e=>`<option value="${esc(e.empresa)}">`).join('')}</datalist>
+    <label>CNPJ<input name="cnpj" inputmode="numeric" placeholder="00.000.000/0000-00"></label>
+    <label class="consent"><input type="checkbox" id="usacor"> Usar a cor da empresa (sem marcar, a cor muda a cada modelo)</label>
+    <label>Cor da empresa<input type="color" name="cor" value="#0b5fff"></label>
+    <label>Logotipo<input type="file" id="logo" accept="image/*"></label>
+    <p class="err" id="erro" hidden></p>
+    <button class="btn wide">Criar checklist</button>
+    </form>
+    <button class="btn sec wide" id="demo">Preencher com exemplo fictício</button>
+  </section>
+  <section><h2>Atendimentos</h2>${lista.length?lista.map(a=>`<div class="list"><div><b>${esc(a.protocolo)}</b> · ${esc(a.placa)}<div class="mut">${esc(a.empresa)} · modelo ${a.n+1} · ${a.status==='finalizado'?'<span class="ok">assinado</span>':'aberto'}</div></div><div class="row" style="margin:0"><button class="btn" data-abrir="${slug(a.protocolo)}">Abrir</button><button class="btn sec" data-link="${slug(a.protocolo)}">Link</button></div></div><div data-caixa="${slug(a.protocolo)}" hidden></div>`).join(''):'<p class="mut">Nenhum ainda.</p>'}</section>
+  <section><h2>Endereço para o prestador</h2><p class="mut">Endereço da hospedagem própria desta página. Sem ele, o link só abre para quem tem acesso a este painel.</p>
+    <label>Endereço (https://…)<input id="base" value="${esc(cfg.base||(db?'':location.href.split('#')[0]))}"></label></section>`;
+  const f=$('#f');let logo='';
+  const perfil=()=>{const e=emp.find(x=>x.empresa.toLowerCase()===f.empresa.value.trim().toLowerCase());if(!e)return;f.cnpj.value=e.cnpj||'';logo=e.logo||'';if(e.cor){f.cor.value=e.cor;$('#usacor').checked=true}};
+  f.empresa.onchange=perfil;perfil();
+  f.cor.oninput=()=>$('#usacor').checked=true;
+  $('#logo').onchange=async e=>{if(e.target.files[0])try{logo=await reduzir(e.target.files[0],220,.8)}catch(x){aviso('Não consegui ler o logotipo.')}};
+  $('#colar').oninput=e=>{const mapa={protocolo:/protocolo/i,solicitante:/solicitante|cliente/i,modelo:/modelo|ve[ií]culo/i,placa:/placa/i,servico:/servi[cç]o/i,origem:/origem|retirada/i,destino:/destino|entrega/i,prestador:/prestador/i,data:/^data/i};
+    e.target.value.split('\n').forEach(l=>{const m=l.match(/^\W*([^:]{2,30}):\s*(.+)$/);if(!m)return;const k=Object.keys(mapa).find(k=>mapa[k].test(m[1].trim()));if(k)f[k].value=m[2].replace(/\*+$/,'').trim()})};
+  $('#demo').onclick=()=>{const ex={protocolo:'TESTE-'+String(Date.now()).slice(-5),solicitante:'Maria Exemplo',modelo:'Caminhão 6x4 (fictício)',placa:'ABC1D23',servico:'Reboque pesado',origem:'Rod. de Exemplo, km 10',destino:'Oficina Exemplo',prestador:'Guincho Modelo',data:new Date().toLocaleDateString('pt-BR')};Object.entries(ex).forEach(([k,v])=>f[k].value=v)};
+  f.onsubmit=async ev=>{ev.preventDefault();const er=$('#erro');er.hidden=true;const falha=t=>{er.textContent=t;er.hidden=false};
+    const d=Object.fromEntries([...CAMPOS.map(c=>c[0]),'empresa','cnpj'].map(k=>[k,f[k].value.trim()]));
+    d.data=d.data||new Date().toLocaleDateString('pt-BR');d.placa=d.placa.toUpperCase();d.cor=$('#usacor').checked?f.cor.value:'';d.logo=logo;
+    if(!slug(d.protocolo))return falha('Informe um protocolo válido.');
+    if(d.cnpj&&!cnpjOk(d.cnpj))return falha('CNPJ inválido. Confira os números.');
+    const btn=f.querySelector('button');btn.disabled=true;
+    try{if(await ler('atendimentos',slug(d.protocolo))){btn.disabled=false;return falha('Já existe um checklist com este protocolo.')}
+      const c=await ler('config','contador'),n=c?c.n:0;
+      await gravar('config','contador',{n:n+1});
+      await gravar('empresas',slug(d.empresa)||'EMPRESA',{empresa:d.empresa,cnpj:d.cnpj,cor:d.cor,logo});
+      await gravar('atendimentos',slug(d.protocolo),{...novoRegistro(d,n),criado:Date.now()});
+      ir(slug(d.protocolo));
+    }catch(x){btn.disabled=false;falha('Não consegui salvar: '+(x.message||x))}};
+  $('#base').onchange=e=>gravar('config','geral',{base:e.target.value.trim()}).then(()=>aviso('Endereço salvo'));
+  app.querySelectorAll('[data-abrir]').forEach(b=>b.onclick=()=>ir(b.dataset.abrir));
+  app.querySelectorAll('[data-link]').forEach(b=>b.onclick=()=>{
+    const a=lista.find(x=>slug(x.protocolo)===b.dataset.link),base=$('#base').value.trim().split('#')[0];
+    const cx=$(`[data-caixa="${b.dataset.link}"]`);cx.hidden=false;
+    if(!base.startsWith('https://')){cx.innerHTML='<p class="err">Preencha abaixo o endereço da hospedagem para gerar o link do prestador.</p>';return}
+    const d=Object.fromEntries([...CAMPOS.map(c=>c[0]),'empresa','cnpj','cor','n'].map(k=>[k,a[k]]));
+    const url=base+'#d='+b64.enc(d);
+    cx.innerHTML=`<input readonly value="${esc(url)}"><div class="row"><button class="btn" type="button">Copiar</button><a class="btn sec" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('Checklist do atendimento '+a.protocolo+': '+url)}">WhatsApp</a></div>`;
+    $('button',cx).onclick=()=>navigator.clipboard.writeText(url).then(()=>aviso('Link copiado'),()=>{$('input',cx).select();aviso('Selecione e copie o link')});
+  });
+}
+function ir(id){if(location.hash==='#'+id)rota();else location.hash=id}
+
+/* ---------- checklist (prestador) ---------- */
+function checklist(){
+  const a=cur,fim=a.status==='finalizado';
+  tema(a.n,corOk(a.cor));
+  app.innerHTML=`<header>${a.logo&&a.logo.startsWith('data:image/')?`<img alt="Logotipo" src="${esc(a.logo)}">`:''}<div class="t"><h1>${esc(a.empresa)}</h1>${a.cnpj?`<small>CNPJ ${esc(a.cnpj)}</small>`:''}<small>Checklist ${esc(a.protocolo)} · modelo ${a.n+1}</small></div></header>
+  ${soLeitura?'':'<div class="row" style="margin:0 0 12px"><button class="btn sec" id="voltar">← Painel</button>'+(fim?'':'<button class="btn sec" id="trocar">Ver outro modelo</button>')+'</div>'}
+  <section><h2>Dados do atendimento</h2><dl>${CAMPOS.map(([k,l])=>`<div><dt>${l}</dt><dd>${esc(a[k]||'—')}</dd></div>`).join('')}</dl>
+    ${fim?'':`<button type="button" class="btn sec wide" id="editar">Configurar / editar dados</button>
+    <form id="ed" hidden>${[...CAMPOS.slice(1),['empresa','Nome da empresa'],['cnpj','CNPJ']].map(([k,l])=>`<label>${l}<input name="${k}" value="${esc(a[k])}"></label>`).join('')}
+    <label class="consent"><input type="checkbox" name="usacor" ${a.cor?'checked':''}> Usar a cor da empresa</label>
+    <label>Cor<input type="color" name="cor" value="${corOk(a.cor)||'#0b5fff'}"></label>
+    <label>Logotipo<input type="file" name="logo" accept="image/*"></label>
+    <p class="err" id="ederro" hidden></p><button class="btn wide">Salvar dados</button></form>`}</section>
+  <section><h2>Estado do veículo</h2>
+    <div class="row"><label>Km<input id="km" inputmode="numeric" value="${esc(a.km)}"></label><label>Combustível<select id="combustivel">${['','Reserva','1/4','1/2','3/4','Cheio'].map(o=>`<option ${o===a.combustivel?'selected':''}>${o}</option>`).join('')}</select></label></div>
+    ${ITENS.map((t,i)=>`<div class="item"><span>${t}</span><div class="opts" data-i="${i}">${['OK','Avaria','N/A'].map(v=>`<button type="button" data-v="${v}" aria-pressed="${a.itens[i]===v}">${v}</button>`).join('')}</div></div>`).join('')}
+    <label>Observações (avarias, peças retiradas e onde foram colocadas)<textarea id="obs">${esc(a.obs)}</textarea></label></section>
+  <section><h2>Fotos</h2>
+    <label>O que a foto mostra<select id="cat">${CATS.map(c=>`<option>${c}</option>`).join('')}</select></label>
+    <div class="row"><label class="btn">📷 Tirar foto<input type="file" id="cam" accept="image/*" capture="environment" hidden></label><label class="btn sec">Anexar do WhatsApp / galeria<input type="file" id="gal" accept="image/*" multiple hidden></label></div>
+    <div class="thumbs" id="thumbs"></div></section>
+  <section><h2>Quem está no local</h2>
+    <label>Nome completo<input id="nome" value="${esc(a.nome)}" autocomplete="off"></label>
+    <label>CPF ou nº da CNH<input id="doc" value="${esc(a.doc)}" inputmode="numeric" autocomplete="off"></label>
+    <div class="row"><label class="btn sec">🪪 Foto da CNH / documento<input type="file" id="cnh" accept="image/*" capture="environment" hidden></label></div>
+    <div class="thumbs" id="cnhv"></div>
+    <label style="margin-top:14px">Rúbrica na tela (obrigatória se não houver foto do documento)</label>
+    <canvas id="pad" aria-label="Área de rúbrica"></canvas>
+    <div class="row"><button type="button" class="btn sec" id="limpar">Limpar rúbrica</button></div>
+    <label class="consent"><input type="checkbox" id="aceite" ${a.aceite?'checked':''}> <span>Confiro as informações deste checklist, autorizo o registro da minha identificação e da imagem do documento para comprovar este atendimento (LGPD) e assino eletronicamente.</span></label>
+    <div id="selo"></div>
+    <p class="err" id="erro" hidden></p>
+    <button class="btn wide" id="fim">Finalizar e assinar</button></section>
+  <section><h2>${fim?'<span class="ok">Atendimento assinado</span>':'PDF do checklist'}</h2><p class="mut">${fim?'Gere o PDF e envie pelo WhatsApp.':'Antes da assinatura o PDF sai marcado como rascunho.'}</p><button class="btn wide" id="pdf">Gerar PDF</button></section>`;
+
+  const ed=$('#ed');if(ed){$('#editar').onclick=()=>ed.hidden=!ed.hidden;
+    ed.onsubmit=async ev=>{ev.preventDefault();const g=n=>ed.elements.namedItem(n),er=$('#ederro'),cnpj=g('cnpj').value.trim();
+      if(cnpj&&!cnpjOk(cnpj)){er.textContent='CNPJ inválido. Confira os números.';er.hidden=false;return}
+      [...CAMPOS.slice(1).map(c=>c[0]),'empresa','cnpj'].forEach(k=>a[k]=g(k).value.trim());a.placa=a.placa.toUpperCase();
+      a.cor=g('usacor').checked?g('cor').value:'';const f=g('logo').files[0];if(f)try{a.logo=await reduzir(f,220,.8)}catch(x){aviso('Não consegui ler o logotipo.')}
+      a.aceite=false;a.assinatura=null;await salvarJa();checklist();aviso('Dados salvos')}}
+  const v=$('#voltar');if(v)v.onclick=async()=>{if(!fim)await salvarJa();history.replaceState(null,'',location.pathname);painel()};
+  const tr=$('#trocar');if(tr)tr.onclick=async()=>{const c=await ler('config','contador');a.n=c?c.n:a.n+1;await gravar('config','contador',{n:a.n+1});await salvarJa();checklist();aviso('Modelo '+(a.n+1))};
+  app.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{a.itens[b.parentNode.dataset.i]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===b));salvar()});
+  ['km','combustivel','obs','nome','doc'].forEach(k=>$('#'+k).oninput=e=>{a[k]=e.target.value;if(k==='nome'||k==='doc'){a.aceite=false;$('#aceite').checked=false;a.assinatura=null;selo()}salvar()});
+  const anexar=async(files,origem)=>{for(const f of files){try{aviso('Enviando foto…');const d=await reduzir(f);a.fotos.push({id:await guardarImg(d),cat:$('#cat').value,origem,em:agora(),sha:await sha(d)});salvar();await thumbs()}catch(e){aviso('Não consegui anexar essa foto.')}}};
+  $('#cam').onchange=e=>{anexar([...e.target.files],'câmera');e.target.value=''};
+  $('#gal').onchange=e=>{anexar([...e.target.files],'galeria/WhatsApp');e.target.value=''};
+  $('#cnh').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const d=await reduzir(f,1400,.75);a.cnh={id:await guardarImg(d),em:agora(),sha:await sha(d)};a.assinatura=null;a.aceite=false;$('#aceite').checked=false;salvar();await thumbs();aviso('Documento anexado. Marque o aceite para gerar a assinatura.')}catch(x){aviso('Não consegui anexar o documento.')}};
+  $('#aceite').onchange=async e=>{a.aceite=e.target.checked;a.assinatura=null;
+    if(a.aceite&&a.cnh){if(a.nome.trim().length<5){e.target.checked=a.aceite=false;aviso('Escreva o nome completo antes.')}else await assinar('foto do documento')}
+    selo();salvar()};
+  rubrica();
+  $('#limpar').onclick=()=>{a.rubrica='';a.assinatura=null;a.aceite=false;$('#aceite').checked=false;const c=$('#pad');c.getContext('2d').clearRect(0,0,c.width,c.height);selo();salvar()};
+  $('#fim').onclick=async()=>{const er=$('#erro');const falta=[];
+    if(!a.fotos.length)falta.push('pelo menos 1 foto do veículo');
+    const sem=ITENS.length-Object.keys(a.itens).length;if(sem)falta.push(sem+' item(ns) do estado do veículo');
+    if(a.nome.trim().length<5)falta.push('nome completo');
+    if(!a.cnh&&!a.rubrica)falta.push('rúbrica ou foto do documento');
+    if(!a.aceite)falta.push('marcar o aceite');
+    er.hidden=!falta.length;er.textContent='Falta: '+falta.join(', ')+'.';if(falta.length)return;
+    await assinar([a.cnh&&'foto do documento',a.rubrica&&'rúbrica na tela'].filter(Boolean).join(' + '));
+    a.status='finalizado';await salvarJa();checklist();aviso('Assinado')};
+  $('#pdf').onclick=()=>pdf().catch(e=>aviso(e.code==='user_denied'?'Download cancelado':'Não consegui gerar o PDF.'));
+  thumbs();selo();
+  if(fim){app.querySelectorAll('input,textarea,select,.opts button,#limpar,#fim,#cnh,#cam,#gal').forEach(e=>e.disabled=true);$('#fim').hidden=true}
+}
+async function assinar(metodo){
+  const a=cur,base={protocolo:a.protocolo,solicitante:a.solicitante,placa:a.placa,veiculo:a.modelo,empresa:a.empresa,cnpj:a.cnpj,km:a.km,combustivel:a.combustivel,itens:a.itens,obs:a.obs,fotos:a.fotos.map(f=>f.sha),documento:a.cnh&&a.cnh.sha,rubrica:a.rubrica&&await sha(a.rubrica),nome:a.nome,doc:a.doc};
+  a.assinatura={metodo,em:agora(),aparelho:navigator.userAgent.slice(0,120),hash:await sha(JSON.stringify(base))}}
+function selo(){const s=$('#selo'),x=cur.assinatura;if(!s)return;
+  s.innerHTML=x?`<div class="selo"><b>✔ ASSINADO ELETRONICAMENTE</b><br>${esc(cur.nome)}${cur.doc?' · doc. '+esc(cur.doc):''}<br>${esc(x.em)} · por ${esc(x.metodo)}<br>Código de verificação: ${esc(x.hash)}</div>`:''}
+async function thumbs(){
+  const a=cur,t=$('#thumbs'),c=$('#cnhv');if(!t)return;const fim=a.status==='finalizado';
+  const fig=(src,cap,i)=>`<figure>${src?`<img alt="${esc(cap)}" src="${esc(src)}">`:'<div class="mut">imagem indisponível</div>'}<figcaption>${esc(cap)}</figcaption>${fim||i==null?'':`<button type="button" data-del="${i}" aria-label="Remover foto">✕</button>`}</figure>`;
+  const l=await Promise.all(a.fotos.map(async(f,i)=>fig(await abrirImg(f.id),f.cat+' · '+f.origem,i)));
+  if(a!==cur)return;
+  t.innerHTML=l.join('');c.innerHTML=a.cnh?fig(await abrirImg(a.cnh.id),'Documento · '+a.cnh.em):'';
+  t.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{a.fotos.splice(+b.dataset.del,1);a.assinatura=null;a.aceite=false;$('#aceite').checked=false;selo();salvar();thumbs()});
+}
+function rubrica(){
+  const c=$('#pad'),a=cur;c.width=600;c.height=Math.round(600*c.clientHeight/c.clientWidth)||300;
+  const x=c.getContext('2d');x.lineWidth=3;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#0a1a5c';
+  if(a.rubrica){const i=new Image();i.onload=()=>x.drawImage(i,0,0,c.width,c.height);i.src=a.rubrica}
+  let on=false;const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.onpointerdown=e=>{if(a.status==='finalizado')return;on=true;c.setPointerCapture(e.pointerId);x.beginPath();x.moveTo(...p(e))};
+  c.onpointermove=e=>{if(on){x.lineTo(...p(e));x.stroke()}};
+  c.onpointerup=c.onpointercancel=()=>{if(!on)return;on=false;a.rubrica=c.toDataURL('image/png');a.assinatura=null;a.aceite=false;$('#aceite').checked=false;selo();salvar()};
+}
+async function pdf(){
+  if(!window.jspdf)return aviso('Sem conexão para gerar o PDF.');
+  const a=cur,d=new window.jspdf.jsPDF({unit:'mm',format:'a4'});let y=16;
+  const pular=h=>{if(y+h>285){d.addPage();y=16}};
+  const txt=(t,s=10,b=false)=>{d.setFont('helvetica',b?'bold':'normal');d.setFontSize(s);for(const l of d.splitTextToSize(String(t),182)){pular(s*.45);d.text(l,14,y);y+=s*.45}y+=1};
+  const img=(src,w,maxH,fmt)=>{const p=d.getImageProperties(src);let h=w*p.height/p.width;if(h>maxH){w=w*maxH/h;h=maxH}pular(h+2);d.addImage(src,fmt,14,y,w,h);y+=h+3};
+  const cor=corOk(a.cor)||hsl(modelo(a.n).hue,.68,.36);
+  d.setFillColor(cor);d.rect(0,0,210,6,'F');
+  if(!a.assinatura||a.status!=='finalizado')txt('RASCUNHO - AINDA SEM ASSINATURA',12,true);
+  txt(a.empresa+(a.cnpj?'  ·  CNPJ '+a.cnpj:''),15,true);txt('Checklist de atendimento '+a.protocolo,12,true);y+=2;
+  CAMPOS.forEach(([k,l])=>a[k]&&txt(l+': '+a[k]));
+  txt('Km: '+(a.km||'-')+'   Combustível: '+(a.combustivel||'-'));y+=3;
+  txt('Estado do veículo',12,true);ITENS.forEach((t,i)=>txt(t+': '+(a.itens[i]||'-')));
+  if(a.obs){y+=2;txt('Observações: '+a.obs)}
+  y+=4;txt('Assinatura',12,true);const s=a.assinatura;
+  txt('Nome: '+(a.nome||'-')+(a.doc?'   Documento: '+a.doc:''));
+  if(s){txt('Assinado eletronicamente em '+s.em+' por '+s.metodo);txt('Código de verificação (SHA-256): '+s.hash,8);txt('Aparelho: '+s.aparelho,8)}else txt('Pendente');
+  if(a.rubrica)img(a.rubrica,70,35,'PNG');
+  if(a.cnh){const u=await abrirImg(a.cnh.id);if(u){txt('Documento apresentado',11,true);img(u,100,80,'JPEG')}}
+  for(const f of a.fotos){const u=await abrirImg(f.id);pular(100);txt(f.cat+' · '+f.origem+' · '+f.em,10,true);if(u)img(u,150,110,'JPEG');else txt('(imagem indisponível)')}
+  const nome='checklist-'+slug(a.protocolo)+'.pdf';
+  if(downloads){await downloads.save({filename:nome,data:d.output('blob')});return}
+  const file=new File([d.output('blob')],nome,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:nome});return}catch(e){if(e.name==='AbortError')return}}
+  d.save(nome);
+}
+
+/* ---------- rotas ---------- */
+async function rota(){
+  const h=location.hash.slice(1);
+  try{
+    if(h.startsWith('d=')){ // link do prestador: dados vêm no próprio endereço
+      soLeitura=true;const x=b64.dec(h.slice(2)),d={};
+      [...CAMPOS.map(c=>c[0]),'empresa','cnpj','cor'].forEach(k=>d[k]=String(x[k]||'').slice(0,200));
+      cur=await ler('atendimentos',slug(d.protocolo))||novoRegistro(d,Math.abs(x.n|0));checklist();return}
+    if(h){cur=await ler('atendimentos',h);if(cur){checklist();return}}
+    await painel();
+  }catch(e){app.innerHTML='<p class="err" style="padding:30px 0">Não consegui abrir este checklist. Peça o link novamente.</p>'}
+}
+(async()=>{
+  if(window.claude&&window.claude.use){
+    const t=n=>Promise.race([window.claude.use(n).catch(()=>null),new Promise(r=>setTimeout(()=>r(null),8000))]);
+    [db,assets,downloads]=await Promise.all([t('db'),t('assets'),t('downloads')]);
+  }
+  addEventListener('hashchange',rota);rota();
+})();
+</script>
+</body>
+</html>
