@@ -127,7 +127,7 @@ canvas{width:100%;height:180px;background:#fff;border:2px dashed var(--ac);borde
 'use strict';
 const ITENS=['Lataria e pintura','Para-choques','Faróis e lanternas','Vidros e retrovisores','Pneus e rodas','Estepe e ferramentas','Chave do veículo','Documento do veículo','Objetos no interior','Peças soltas ou removidas (cardã etc.)'];
 const CATS=['Frente','Traseira','Lateral esquerda','Lateral direita','Painel / km','Avarias e peças'];
-const CAMPOS=[['protocolo','Protocolo'],['solicitante','Solicitante'],['modelo','Modelo do veículo'],['placa','Placa'],['servico','Serviço'],['origem','Origem'],['destino','Destino'],['prestador','Prestador'],['data','Data']];
+const CAMPOS=[['protocolo','Protocolo'],['solicitante','Beneficiário'],['modelo','Modelo do veículo'],['placa','Placa'],['servico','Serviço'],['origem','Origem'],['destino','Destino'],['prestador','Prestador'],['data','Data']];
 const FONTES=['Inter,system-ui,sans-serif','Manrope,system-ui,sans-serif','"Plus Jakarta Sans",system-ui,sans-serif','"Source Sans 3",system-ui,sans-serif'];
 const CORES=['#1d4ed8','#0f766e','#b91c1c','#6d28d9','#c2410c','#0369a1','#15803d','#be185d','#4338ca','#334155','#a16207','#0e7490','#9d174d','#3f6212','#7e22ce','#9a3412'];
 const ICO={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',id:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.500-2 6 0M14 10h4M14 14h4"/></svg>'};
@@ -222,7 +222,7 @@ async function painel(){
   f.empresa.onchange=perfil;
   f.cor.oninput=()=>$('#usacor').checked=true;
   $('#logo').onchange=async e=>{if(e.target.files[0])try{logo=await reduzir(e.target.files[0],220,.8)}catch(x){aviso('Não consegui ler o logotipo.')}};
-  $('#colar').oninput=e=>{const mapa={protocolo:/protocolo/i,solicitante:/solicitante|cliente/i,modelo:/modelo|ve[ií]culo/i,placa:/placa/i,servico:/servi[cç]o/i,origem:/origem|retirada/i,destino:/destino|entrega/i,cnpj:/cnpj/i,empresa:/empresa/i,prestador:/prestador/i,data:/^data/i};
+  $('#colar').oninput=e=>{const mapa={protocolo:/protocolo/i,solicitante:/benefici[aá]rio|solicitante|cliente/i,modelo:/modelo|ve[ií]culo/i,placa:/placa/i,servico:/servi[cç]o/i,origem:/origem|retirada/i,destino:/destino|entrega/i,cnpj:/cnpj/i,empresa:/empresa/i,prestador:/prestador/i,data:/^data/i};
     e.target.value.split('\n').forEach(l=>{const m=l.match(/^\W*([^:]{2,30}):\s*(.+)$/);if(!m)return;const k=Object.keys(mapa).find(k=>mapa[k].test(m[1].trim()));if(k)f[k].value=m[2].replace(/\*+$/,'').trim()})};
   $('#demo').onclick=()=>{const ex={protocolo:'TESTE-'+String(Date.now()).slice(-5),solicitante:'Maria Exemplo',modelo:'Caminhão 6x4 (fictício)',placa:'ABC1D23',servico:'Reboque pesado',origem:'Rod. de Exemplo, km 10',destino:'Oficina Exemplo',prestador:'Guincho Modelo',data:new Date().toLocaleDateString('pt-BR'),empresa:'Guincho Modelo',cnpj:'11.222.333/0001-81'};Object.entries(ex).forEach(([k,v])=>f[k].value=v)};
   f.onsubmit=async ev=>{ev.preventDefault();const er=$('#erro');er.hidden=true;const falha=t=>{er.textContent=t;er.hidden=false};
@@ -415,7 +415,7 @@ async function pdf(soArquivo){
   y=39;
 
   titulo('Dados do atendimento');
-  const dados=[['Placa',a.placa],['Modelo do veículo',a.modelo],['Solicitante',a.solicitante],['Serviço',a.servico],['Origem',a.origem],['Destino',a.destino],['Prestador',a.prestador],['Data',dataFmt(a.data||'')],['Quilometragem',a.km],['Combustível',a.combustivel]];
+  const dados=[['Placa',a.placa],['Modelo do veículo',a.modelo],['Beneficiário',a.solicitante],['Serviço',a.servico],['Origem',a.origem],['Destino',a.destino],['Prestador',a.prestador],['Data',dataFmt(a.data||'')],['Quilometragem',a.km],['Combustível',a.combustivel]];
   for(let i=0;i<dados.length;i+=2){
     fonte(10,true);const par=dados.slice(i,i+2).map(([l,v])=>[l,linhas(v||'-',86)]),h=7+Math.max(...par.map(p=>p[1].length))*4.400;caber(h+2);
     par.forEach(([l,v],j)=>{const x=M+j*94;d.setFillColor('#f4f5f7');d.roundedRect(x,y,92,h,2,2,'F');fonte(7,false,'#667085');d.text(l.toUpperCase(),x+3,y+4);fonte(10,true);d.text(v,x+3,y+9)});
