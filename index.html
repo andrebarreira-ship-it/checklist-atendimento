@@ -131,6 +131,7 @@ const CAMPOS=[['protocolo','Protocolo'],['solicitante','Solicitante'],['modelo',
 const FONTES=['Inter,system-ui,sans-serif','Manrope,system-ui,sans-serif','"Plus Jakarta Sans",system-ui,sans-serif','"Source Sans 3",system-ui,sans-serif'];
 const CORES=['#1d4ed8','#0f766e','#b91c1c','#6d28d9','#c2410c','#0369a1','#15803d','#be185d','#4338ca','#334155','#a16207','#0e7490','#9d174d','#3f6212','#7e22ce','#9a3412'];
 const ICO={cam:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',id:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.500-2 6 0M14 10h4M14 14h4"/></svg>'};
+const ENVIO=''; // endereço do Apps Script que recebe o PDF finalizado (vazio = envio manual)
 const $=(s,r=document)=>r.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=$('#app');
@@ -297,7 +298,7 @@ function checklist(){
     ${fim?'':'<div class="row"><button type="button" class="btn mini sec" id="limpar">Limpar rubrica</button></div>'}
     <label class="consent"><input type="checkbox" id="aceite" ${a.aceite?'checked':''}><span>Confiro as informações deste checklist, autorizo o registro da minha identificação e da imagem do documento para comprovar este atendimento (LGPD) e assino eletronicamente.</span></label>
     <div id="selo"></div><p class="err" id="erro" hidden></p></section>
-  <div class="barra"><div>${fim?'<button class="btn" id="pdf">Gerar PDF com fotos</button>':'<button class="btn sec" id="pdf">PDF</button><button class="btn" id="fim">Finalizar e assinar</button>'}</div></div>`;
+  <div class="barra"><div>${fim?`<button class="btn" id="pdf">${ENVIO&&!db?(a.enviado?'✓ Enviado · baixar PDF':'Enviar para a SocorreAê'):soLeitura?'Enviar PDF para a SocorreAê':'Gerar PDF com fotos'}</button>`:'<button class="btn sec" id="pdf">PDF</button><button class="btn" id="fim">Finalizar e assinar</button>'}</div></div>`;
 
   const v=$('#voltar');if(v)v.onclick=async()=>{if(!fim)await salvarJa();history.replaceState(null,'',location.pathname);painel()};
   const tr=$('#trocar');if(tr)tr.onclick=async()=>{const c=await ler('config','contador');a.n=c?c.n:a.n+1;await gravar('config','contador',{n:a.n+1});await salvarJa();checklist();aviso('Modelo '+(a.n+1))};
@@ -328,9 +329,9 @@ function checklist(){
     if(!a.aceite)falta.push('marcar o aceite');
     er.hidden=!falta.length;er.textContent='Falta: '+falta.join(', ')+'.';if(falta.length){er.scrollIntoView({block:'center'});return}
     await assinar([a.cnh&&'foto do documento',a.rubrica&&'rubrica na tela'].filter(Boolean).join(' + '));
-    a.status='finalizado';await salvarJa();checklist();aviso('Atendimento assinado')};
+    a.status='finalizado';await salvarJa();checklist();aviso('Atendimento assinado');enviar()};
   $('#pdf').onclick=async e=>{const b=e.currentTarget;if(enviando)return aviso('Aguarde: as fotos ainda estão sendo anexadas.');
-    b.disabled=true;try{await pdf()}catch(x){const m={declined:'Download cancelado.',host_unavailable:'Este aplicativo não salva arquivos. Abra a página no navegador (Chrome) para baixar o PDF.',fotos:x.message};aviso(m[x.code]||'Não consegui gerar o PDF: '+(x.code||x.message),9000)}b.disabled=false};
+    b.disabled=true;try{if(ENVIO&&!db&&a.status==='finalizado'&&!a.enviado)await enviar();else await pdf()}catch(x){const m={declined:'Download cancelado.',host_unavailable:'Este aplicativo não salva arquivos. Abra a página no navegador (Chrome) para baixar o PDF.',fotos:x.message};aviso(m[x.code]||'Não consegui gerar o PDF: '+(x.code||x.message),9000)}b.disabled=false};
   midias();selo();passos();
   if(fim)app.querySelectorAll('input,textarea,.seg button').forEach(e=>e.disabled=true);
 }
@@ -378,7 +379,16 @@ function rubrica(){
 }
 
 /* ---------- PDF ---------- */
-async function pdf(){
+async function enviar(){
+  const a=cur;if(!ENVIO||db||a.status!=='finalizado'||a.enviado)return;
+  try{aviso('Enviando o checklist…',60000);const {nome,blob}=await pdf(true);
+    const b=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.readAsDataURL(blob)});
+    const r=await fetch(ENVIO,{method:'POST',body:JSON.stringify({nome,pdf:b})});
+    if((await r.text()).trim()!=='ok')throw new Error('recusado');
+    a.enviado=agora();await salvarJa();if(a===cur)checklist();aviso('Checklist enviado para a SocorreAê',6000)}
+  catch(e){aviso('Não foi enviado. Verifique a internet e toque em Enviar.',9000)}
+}
+async function pdf(soArquivo){
   if(!window.jspdf)throw new Error('sem conexão para carregar o gerador');
   const a=cur,fim=a.status==='finalizado',s=fim?a.assinatura:null;
   aviso('Montando o PDF…',30000);
@@ -443,6 +453,7 @@ async function pdf(){
   const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFillColor(ac);d.rect(0,294,210,3,'F');fonte(7,false,'#667085');d.text(a.protocolo+' · '+(a.placa||''),M,291);d.text('Página '+i+' de '+n,198,291,{align:'right'})}
 
   const nome='checklist-'+slug(a.protocolo)+'.pdf';
+  if(soArquivo)return{nome,blob:d.output('blob')};
   $('#toast').hidden=true;
   if(downloads){await downloads.save({filename:nome,data:d.output('blob')});aviso('PDF salvo');return}
   const file=new File([d.output('blob')],nome,{type:'application/pdf'});
